@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bus Booking with Seats</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+        <h1>Book My Bus</h1>
+        <select id="busSelect">
+            <option value="" disabled selected>Select Bus</option>
+            <option value="Volvo" data-price="1500">Volvo AC- ₹1500</option>
+            <option value="SuperLuxury" data-price="800">RedBus - ₹800</option>
+            <option value="Express" data-price="450">Express - ₹450</option>
+            <option value="Sleeper" data-price="1000">VRL Travels - ₹1000</option>
+            <option value="Deluxe" data-price="600">Super Luxury - ₹600</option>
+        </select>
+    </header>
+
+    <section class="bus-layout" id="busLayout">
+    <div id="seatMap" class="seat-map">
+        <div id="driverSeat" class="seat driver-seat">👨‍✈️</div> <!-- Move inside seatMap -->
+    </div>
+    </section>
+
+    <!-- Booking form popup -->
+    <div class="form-popup" id="formPopup">
+      <form id="passengerForm">
+        <h2>Passenger Details (Seat <span id="seatNum"></span>)</h2>
+        <input type="hidden" id="selectedSeat" />
+        <label>Name: <input type="text" id="name" required /></label>
+        <label>Age: <input type="number" id="age" min="1" max="120" required /></label>
+        <label>Gender:
+          <select id="gender" required>
+            <option value="">Select</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+        <label>From: <input type="text" id="from" required /></label>
+        <label>To: <input type="text" id="to" required /></label>
+        <label>Date: <input type="date" id="date" required /></label>
+        <div class="form-buttons">
+          <button type="submit">Book</button>
+          <button type="button" id="cancelForm">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Ticket details popup -->
+    <div class="ticket-view" id="ticketView">
+      <button id="closeTicket">&times;</button>
+      <div id="ticketContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
